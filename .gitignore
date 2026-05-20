@@ -1,0 +1,12 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Môi trường ảo
+venv/
+.env
+
+# Dữ liệu nặng và checkpoints mô hình
+data/raw/
+models/checkpoints/
+*.pkl

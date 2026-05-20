@@ -1,0 +1,22 @@
+# Cấu hình hệ thống FL (Smoke Test)
+num_clients: 3
+num_rounds: 2
+fraction_fit: 1.0
+
+# Cấu hình huấn luyện Client
+epochs: 1
+batch_size: 1  # Giữ ở mức 1 để tránh tràn VRAM
+learning_rate: 2.0e-4
+
+# Cấu hình Mô hình và Dữ liệu
+model_name: "HuggingFaceTB/SmolLM-135M" 
+dataset_name: "TOFU"
+
+# Cấu hình LoRA (PEFT)
+lora_r: 8
+lora_alpha: 16
+
+# --- CẤU HÌNH STRESS-TEST DỮ LIỆU ---
+# Đặt > 100 (ví dụ 999) để chạy IID (chia đều an toàn).
+# Đặt từ 0.1 đến 5.0 để chạy Non-IID (ví dụ: 0.5 là cực kỳ mất cân bằng).
+dirichlet_alpha: 999

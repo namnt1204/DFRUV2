@@ -1,0 +1,22 @@
+# --- CẤU HÌNH KỊCH BẢN THỰC NGHIỆM (STRESS-TESTS) ---
+# Chọn "concurrent" (Xóa đồng thời) hoặc "sequential" (Xóa liên tục)
+unlearn_mode: "concurrent" 
+
+# Nếu chọn "concurrent": Số lượng client cùng xóa (K = 1, 2, 5, 10)
+concurrent_k: 2
+
+# Nếu chọn "sequential": Số vòng unlearning liên tiếp (mỗi vòng 1 client khác nhau)
+sequential_rounds: 3
+
+# Tỷ lệ xóa (10%, 50%, 90%, 100%)
+forget_fraction: 0.5 
+
+# --- CẤU HÌNH LOCAL CLIENT (DRFU-v2 Phase 1) ---
+unlearn_epochs: 1
+unlearn_lr: 5.0e-5
+batch_size: 1
+
+# --- CẤU HÌNH GLOBAL SERVER (DRFU-v2 Phase 2) ---
+lambda_base: 1.0
+gamma: 1.5         
+tau: 5.0
